@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-soot: #060707;
+  --color-coal: #0c0e0e;
+  --color-bone: #e9e3d6;
+  --color-ash: #9a9489;
+  --color-ember: #d9482c;
+  --color-amber: #e0a45c;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    margin: 0;
+    background: #060707;
+    color: #e9e3d6;
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: wait;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid rgba(233, 227, 214, 0.75);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: rgba(217, 72, 44, 0.4);
+    color: #fff;
+  }
+}
+
+/* ------------------------------------------------------------------ film grain */
+
+.grain {
+  pointer-events: none;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: -70%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.55;
+  mix-blend-mode: soft-light;
+  animation: grainShift 0.9s steps(4) infinite;
+}
+@keyframes grainShift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-3%, 2%, 0);
+  }
+  50% {
+    transform: translate3d(2%, -4%, 0);
+  }
+  75% {
+    transform: translate3d(-2%, -2%, 0);
+  }
+  100% {
+    transform: translate3d(3%, 3%, 0);
+  }
+}
+
+/* -------------------------------------------------------------------- motion */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.anim-fade-up {
+  animation: fadeUp 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes titleIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    letter-spacing: 0.06em;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.01em;
+  }
+}
+.anim-title-in {
+  animation: titleIn 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes emberPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.anim-ember {
+  animation: emberPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%,
+  17%,
+  22%,
+  25%,
+  52%,
+  57%,
+  100% {
+    opacity: 1;
+  }
+  19%,
+  24%,
+  54% {
+    opacity: 0.3;
+  }
+}
+.anim-flicker {
+  animation: flicker 6.5s linear infinite;
+}
+
+@keyframes dangerPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.danger-pulse {
+  animation: dangerPulse 1.05s ease-in-out infinite;
+}
+
+@keyframes msgIn {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-msg {
+  animation: msgIn 0.18s ease-out both;
+}
+
+@keyframes scrollHint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+.anim-scroll-hint {
+  animation: scrollHint 2.4s ease-in-out infinite;
+}
+
+@keyframes heroDrift {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.09) translate3d(-1.4%, -0.8%, 0);
+  }
+}
+
+
+
+@keyframes alarmBreath {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  45% {
+    opacity: 0.88;
+  }
+  65% {
+    opacity: 0.42;
+  }
+}
+
+@keyframes struggleBeat {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(217, 72, 44, 0.55);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 26px 4px rgba(217, 72, 44, 0.45);
+  }
+}
+.anim-struggle {
+  animation: struggleBeat 0.55s ease-in-out infinite;
+}
+
+@keyframes stampIn {
+  0% {
+    opacity: 0;
+    transform: scale(2.1) rotate(-5deg);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-2deg);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1) rotate(-2deg);
+    filter: blur(0);
+  }
+}
+.anim-stamp {
+  animation: stampIn 0.42s cubic-bezier(0.2, 0.85, 0.25, 1) both;
+}
+
+/* thin, dark scrollbars inside overlays */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(233, 227, 214, 0.18) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(233, 227, 214, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up,
+  .anim-title-in,
+  .anim-ember,
+  .anim-flicker,
+  .anim-msg,
+  .anim-scroll-hint,
+  .anim-struggle,
+  .anim-stamp,
+  .danger-pulse,
+  .anim-pov,
+  .grain::after {
+    animation: none !important;
+  }
+  .anim-fade-up,
+  .anim-title-in,
+  .anim-msg,
+  .anim-stamp {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Full-bleed cinematic video: crop to fill in landscape, letterbox over a
+   blurred continuation of the poster in portrait. Native browser media
+   overlays (Cast / picture-in-picture badges) are suppressed. */
+.video-fit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  background: transparent;
+  pointer-events: none;
+}
+.video-fit::-webkit-media-controls,
+.video-fit::-webkit-media-controls-enclosure,
+.video-fit::-webkit-media-controls-panel,
+.video-fit::-webkit-media-controls-overlay-enclosure,
+.video-fit::-internal-media-controls-overlay-cast-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+@media (max-aspect-ratio: 13 / 10) {
+  .video-fit {
+    object-fit: contain;
+  }
+}
+
+/* Wide two-person cinema stills: full-bleed cover in landscape, crisp framed
+   contain (over a blurred continuation) on tall portrait phones so both
+   characters and key props (e.g. gloved hand + ropes) remain fully visible. */
+.shot-wide-fit {
+  object-fit: cover;
+}
+.shot-wide-bg {
+  display: none;
+}
+@media (max-aspect-ratio: 4 / 5) {
+  .shot-wide-fit {
+    object-fit: contain;
+    object-position: 50% 38% !important;
+  }
+  .shot-wide-bg {
+    display: block;
+  }
+}
+
+/* First-person prologue POV plate: slow handheld sway while polishing */
+@keyframes povSway {
+  0%,
+  100% {
+    transform: scale(1.012) translate(0, 5px) rotate(-0.2deg);
+  }
+  50% {
+    transform: scale(1.045) translate(-7px, 11px) rotate(0.2deg);
+  }
+}
+.anim-pov {
+  animation: povSway 4.8s ease-in-out infinite;
+  will-change: transform;
+}
